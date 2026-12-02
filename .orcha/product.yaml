@@ -5,10 +5,10 @@ product:
   org: primary
   description: Test Product
 github:
-  owner: aegroup-io
+  owner: AEGroupInc
   repo: test-product
   default_branch: dev
-  project_number: 14
+  project_number: 4
   status_field: Status
   ready_status: Todo
   done_status: Done
