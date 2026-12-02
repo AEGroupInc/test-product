@@ -2244,17 +2244,13 @@ describe("App", () => {
   it("renders the Git Repositories settings page with org-scoped mappings", async () => {
     renderApp(["/settings/git-repos"]);
 
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Add Repository" })).toBeInTheDocument();
-    });
-
+    expect(
+      await screen.findByText((_, node) => node?.textContent?.replace(/\s+/g, " ").trim() === "aegroup-io/atlas"),
+    ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Git Repositories" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Primary" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add Repository" })).toBeInTheDocument();
     expect(screen.getByText("Connected repositories")).toBeInTheDocument();
-    expect(
-      await screen.findByText((_, node) => node?.textContent?.replace(/\s+/g, " ").trim() === "aegroup-io/atlas"),
-    ).toBeInTheDocument();
     expect(screen.getByText("Orgs: Primary")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Git Repositories" })).toHaveAttribute("href", "/settings/git-repos");
   });
