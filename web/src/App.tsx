@@ -3692,6 +3692,7 @@ function ShellScaffold({
     { to: "/products", label: "Products", end: false, forceActive: false },
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
     { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
+    { to: "/help", label: "Help", end: true, forceActive: false },
   ];
 
   return (
@@ -9039,6 +9040,15 @@ function AppRoutes({
       <Route path="/baselines/:productId" element={<BaselineRoute />} />
       <Route path="/graphs/products/:productId" element={<GraphRoute />} />
       <Route path="/settings/*" element={<SharedSettingsWorkspace />} />
+      <Route
+        path="/help"
+        element={
+          <section className="space-y-2">
+            <h1 className="text-3xl font-semibold tracking-tight">Help</h1>
+            <p className="text-muted-foreground">Use the tabs above to move between sections of Test Product.</p>
+          </section>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

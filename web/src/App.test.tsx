@@ -2193,6 +2193,18 @@ describe("App", () => {
     expect(screen.queryByText("System Configuration")).not.toBeInTheDocument();
   });
 
+  it("shows the usage note when the Help tab is selected", async () => {
+    renderApp();
+
+    const helpTab = await screen.findByRole("link", { name: "Help" });
+    expect(helpTab).toBeVisible();
+    fireEvent.click(helpTab);
+
+    expect(helpTab).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("heading", { level: 1, name: "Help" })).toBeVisible();
+    expect(screen.getByText("Use the tabs above to move between sections of Test Product.")).toBeVisible();
+  });
+
   it("renders the exact shared settings workspace used by tyler-test", async () => {
     renderApp(["/settings/orgs"]);
 
