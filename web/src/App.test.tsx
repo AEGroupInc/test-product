@@ -2253,7 +2253,7 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Add Repository" })).toBeInTheDocument();
     expect(screen.getByText("Connected repositories")).toBeInTheDocument();
     expect(
-      screen.getByText((_, node) => node?.textContent?.replace(/\s+/g, " ").trim() === "aegroup-io/atlas"),
+      await screen.findByText((_, node) => node?.textContent?.replace(/\s+/g, " ").trim() === "aegroup-io/atlas"),
     ).toBeInTheDocument();
     expect(screen.getByText("Orgs: Primary")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Git Repositories" })).toHaveAttribute("href", "/settings/git-repos");
