@@ -2205,6 +2205,18 @@ describe("App", () => {
     expect(screen.getByText("A sample product used to exercise Orcha lanes.")).toBeVisible();
   });
 
+  it("shows the placeholder when Settings is selected", async () => {
+    renderApp();
+
+    const navigation = await screen.findByRole("navigation");
+    const settingsLink = within(navigation).getByRole("link", { name: "Settings" });
+    fireEvent.click(settingsLink);
+
+    expect(settingsLink).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    expect(screen.getByText("Settings will be available in a future release.")).toBeVisible();
+  });
+
   it("renders the exact shared settings workspace used by tyler-test", async () => {
     renderApp(["/settings/orgs"]);
 

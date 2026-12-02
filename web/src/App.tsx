@@ -3653,7 +3653,8 @@ function ShellScaffold({
 }) {
   const location = useLocation();
   const { preference, resolvedDark, setPreference } = useTheme();
-  const isSettings = location.pathname.startsWith("/settings");
+  const isSettingsWorkspace =
+    location.pathname.startsWith("/settings/") && location.pathname !== "/settings/";
   const orgOptions = organizations.length
     ? organizations
         .filter((org) => user.org_ids.includes(org.org_id) || org.org_id === user.default_org_id)
@@ -3691,7 +3692,7 @@ function ShellScaffold({
     { to: "/", label: "Fleet", end: true, forceActive: false },
     { to: "/products", label: "Products", end: false, forceActive: false },
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
-    { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
+    { to: "/settings", label: "Settings", end: false, forceActive: false },
     { to: "/about", label: "About", end: true, forceActive: false },
   ];
 
@@ -3819,7 +3820,7 @@ function ShellScaffold({
           </div>
         </div>
       </header>
-      {isSettings ? (
+      {isSettingsWorkspace ? (
         <div className="bg-zinc-50 dark:bg-zinc-950 lg:min-h-[calc(100vh-68px)]">{children}</div>
       ) : (
         <main className="container mx-auto px-4 py-6 lg:px-6">{children}</main>
@@ -9039,6 +9040,15 @@ function AppRoutes({
       <Route path="/baselines" element={<BaselinesPage baselines={dashboard.baselines} products={dashboard.products} />} />
       <Route path="/baselines/:productId" element={<BaselineRoute />} />
       <Route path="/graphs/products/:productId" element={<GraphRoute />} />
+      <Route
+        path="/settings"
+        element={
+          <div className="space-y-1">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">Settings</h1>
+            <p className="text-sm text-muted-foreground">Settings will be available in a future release.</p>
+          </div>
+        }
+      />
       <Route path="/settings/*" element={<SharedSettingsWorkspace />} />
       <Route
         path="/about"
