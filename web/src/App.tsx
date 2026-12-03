@@ -3693,6 +3693,7 @@ function ShellScaffold({
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
     { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
     { to: "/about", label: "About", end: true, forceActive: false },
+    { to: "/glossary", label: "Glossary", end: true, forceActive: false },
   ];
 
   return (
@@ -9048,6 +9049,17 @@ function AppRoutes({
             title="Test Product"
             description="A sample product used to exercise Orcha lanes."
           />
+        }
+      />
+      <Route
+        path="/glossary"
+        element={
+          <div className="space-y-1">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">Glossary</h1>
+            <p className="max-w-3xl text-sm text-muted-foreground">
+              Lane: one attempt by an agent to deliver an issue.
+            </p>
+          </div>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
