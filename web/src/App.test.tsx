@@ -3222,4 +3222,72 @@ describe("App", () => {
     expect(screen.getByText("Active incident on the API dependency.")).toBeInTheDocument();
     expect(screen.getByText("Score 4")).toBeInTheDocument();
   });
+
+  describe("Shortcuts", () => {
+    function shortcutRows() {
+      return within(screen.getByRole("table")).getAllByRole("row").slice(1);
+    }
+
+    function shortcutActions() {
+      return shortcutRows().map((row) => within(row).getAllByRole("cell")[1].textContent);
+    }
+
+    it("opens the shortcuts reference from the tab after About and lists all six shortcuts", async () => {
+      renderApp();
+      const tab = await screen.findByRole("link", { name: "Shortcuts" });
+      const links = within(tab.closest("nav")!).getAllByRole("link");
+
+      expect(links[links.indexOf(tab) - 1]).toHaveTextContent("About");
+      expect(tab).toHaveAttribute("href", "/shortcuts");
+      fireEvent.click(tab);
+      expect(tab).toHaveAttribute("aria-current", "page");
+      expect(await screen.findByRole("heading", { name: "Shortcuts" })).toBeVisible();
+      expect(screen.getByRole("columnheader", { name: "Keys" })).toBeVisible();
+      expect(screen.getByRole("columnheader", { name: "Action" })).toBeVisible();
+      expect(shortcutRows().map((row) => within(row).getAllByRole("cell").map((cell) => cell.textContent)))
+        .toEqual([
+          ["g f", "Go to Fleet"],
+          ["g p", "Go to Products"],
+          ["g b", "Go to Baselines"],
+          ["g s", "Go to Settings"],
+          ["?", "Open this page"],
+          ["Esc", "Close dialogs"],
+        ]);
+    });
+
+    it("filters shortcuts by action or keys regardless of case and shows the empty state", async () => {
+      renderApp(["/shortcuts"]);
+      const filter = await screen.findByRole("textbox", { name: "Filter shortcuts" });
+
+      fireEvent.change(filter, { target: { value: "GO" } });
+      expect(shortcutActions()).toEqual(["Go to Fleet", "Go to Products", "Go to Baselines", "Go to Settings"]);
+
+      fireEvent.change(filter, { target: { value: "ESC" } });
+      expect(shortcutActions()).toEqual(["Close dialogs"]);
+
+      fireEvent.change(filter, { target: { value: "unknown" } });
+      expect(shortcutRows()).toHaveLength(1);
+      expect(within(shortcutRows()[0]).getByRole("cell")).toHaveTextContent("No shortcuts match.");
+
+      fireEvent.change(filter, { target: { value: "" } });
+      expect(shortcutRows()).toHaveLength(6);
+    });
+
+    it("sorts filtered shortcuts by action in both directions", async () => {
+      renderApp(["/shortcuts"]);
+      const filter = await screen.findByRole("textbox", { name: "Filter shortcuts" });
+      fireEvent.change(filter, { target: { value: "go" } });
+      const button = screen.getByRole("button", { name: "Action" });
+      const header = screen.getByRole("columnheader", { name: "Action" });
+      const ascending = ["Go to Baselines", "Go to Fleet", "Go to Products", "Go to Settings"];
+
+      fireEvent.click(button);
+      expect(header).toHaveAttribute("aria-sort", "ascending");
+      expect(shortcutActions()).toEqual(ascending);
+
+      fireEvent.click(button);
+      expect(header).toHaveAttribute("aria-sort", "descending");
+      expect(shortcutActions()).toEqual([...ascending].reverse());
+    });
+  });
 });

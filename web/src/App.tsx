@@ -79,6 +79,7 @@ import type {
   StandardsUpgradeRunResponse,
   UserInfo,
 } from "./operator-types";
+import ShortcutsPage from "./ShortcutsPage";
 import WorkspaceOnboardingDefaultsPage from "./settings/WorkspaceOnboardingDefaultsPage";
 import GitRepositoriesPage from "./settings/GitRepositoriesPage";
 import {
@@ -3693,6 +3694,7 @@ function ShellScaffold({
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
     { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
     { to: "/about", label: "About", end: true, forceActive: false },
+    { to: "/shortcuts", label: "Shortcuts", end: true, forceActive: false },
   ];
 
   return (
@@ -3737,7 +3739,7 @@ function ShellScaffold({
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
-              <nav className="flex items-center gap-1">
+              <nav className="flex flex-wrap items-center gap-1">
                 {navItems.map((item) => {
                   return (
                     <NavLink
@@ -9050,6 +9052,7 @@ function AppRoutes({
           />
         }
       />
+      <Route path="/shortcuts" element={<ShortcutsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
