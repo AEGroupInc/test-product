@@ -3693,6 +3693,7 @@ function ShellScaffold({
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
     { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
     { to: "/about", label: "About", end: true, forceActive: false },
+    { to: "/credits", label: "Credits", end: true, forceActive: false },
   ];
 
   return (
@@ -9048,6 +9049,15 @@ function AppRoutes({
             title="Test Product"
             description="A sample product used to exercise Orcha lanes."
           />
+        }
+      />
+      <Route
+        path="/credits"
+        element={
+          <div className="space-y-1">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">Credits</h1>
+            <p className="max-w-3xl text-sm text-muted-foreground">Built by the AEGroup team with Orcha.</p>
+          </div>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
