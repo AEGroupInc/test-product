@@ -3693,6 +3693,7 @@ function ShellScaffold({
     { to: "/baselines", label: "Baselines", end: false, forceActive: false },
     { to: "/settings/orgs", label: "Settings", end: false, forceActive: isSettings },
     { to: "/about", label: "About", end: true, forceActive: false },
+    { to: "/privacy", label: "Privacy", end: true, forceActive: false },
   ];
 
   return (
@@ -9048,6 +9049,15 @@ function AppRoutes({
             title="Test Product"
             description="A sample product used to exercise Orcha lanes."
           />
+        }
+      />
+      <Route
+        path="/privacy"
+        element={
+          <div className="space-y-1">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">Privacy</h1>
+            <p className="text-sm text-muted-foreground">This demo app stores no personal data.</p>
+          </div>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
